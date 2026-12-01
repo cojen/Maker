@@ -1092,7 +1092,7 @@ final class TheClassMaker extends Attributed implements ClassMaker, Typed {
                     switch (name) {
                     case "equals":
                         if (m.returnType() == BaseType.BOOLEAN && m.paramTypes().length == 1
-                            && m.paramTypes()[0] == BaseType.from(Object.class))
+                            && m.paramTypes()[0].equals(BaseType.from(Object.class)))
                         {
                             toAdd &= ~1;
                         }
@@ -1104,7 +1104,7 @@ final class TheClassMaker extends Attributed implements ClassMaker, Typed {
                         continue;
                     case "toString":
                         if (m.paramTypes().length == 0
-                            && m.returnType() == BaseType.from(String.class))
+                            && m.returnType().equals(BaseType.from(String.class)))
                         {
                             toAdd &= ~4;
                         }
@@ -1113,7 +1113,7 @@ final class TheClassMaker extends Attributed implements ClassMaker, Typed {
 
                     TheFieldMaker field = fields.get(name);
                     if (field != null
-                        && m.paramTypes().length == 0 && m.returnType() == field.type())
+                        && m.paramTypes().length == 0 && m.returnType().equals(field.type()))
                     {
                         if (toSkip == null) {
                             toSkip = new LinkedHashSet<>();
