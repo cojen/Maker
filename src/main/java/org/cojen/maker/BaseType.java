@@ -174,7 +174,7 @@ abstract class BaseType implements Type, Typed {
 
         if (name.startsWith("java.lang.")) {
             try {
-                return new JavaLang(Class.forName(name, true, loader));
+                return new JavaLang(Class.forName(name, false, loader));
             } catch (ClassNotFoundException e) {
                 // Ignore.
             }
@@ -2045,7 +2045,7 @@ abstract class BaseType implements Type, Typed {
             Class clazz = mClass;
             if (clazz == null) {
                 try {
-                    mClass = clazz = Class.forName(name(), true, mLoader);
+                    mClass = clazz = Class.forName(name(), false, mLoader);
                 } catch (ClassNotFoundException | LinkageError e) {
                     // Ignore.
                 }
