@@ -5,7 +5,11 @@ v2.9.2
 ------
 * Fixed addLambdaFunction such that it doesn't reject interfaces which redefine Object methods
   as abstract.
+* Fixed how asRecord detects duplicate methods.
+* Fixed the isValueClass method for new classes which are interfaces.
+* Fixed the unbox method against boxed classes which are specified by descriptor.
 * External types now preserve interface, field, method, and constructor orderings.
+* Don't force initialization of loaded classes.
 
 v2.9.1 (2026-11-08)
 ------
