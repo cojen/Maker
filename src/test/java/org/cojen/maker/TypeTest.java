@@ -428,4 +428,23 @@ public class TypeTest {
             }
         }
     }
+
+    @Test
+    public void unboxDescriptorType() throws Exception {
+        assertEquals(Type.from(int.class), Type.from("Ljava/lang/Integer;").unbox());
+        assertEquals(Type.from("java.lang.Integer").unbox(),
+                     Type.from("Ljava/lang/Integer;").unbox());
+    }
+
+    @Test
+    public void unboxDescriptorVariable() throws Exception {
+        ClassMaker cm = ClassMaker.begin().public_();
+        MethodMaker mm = cm.addMethod(int.class, "run").public_().static_();
+        Variable boxed = mm.var("Ljava/lang/Integer;");
+        boxed.set(5);
+        Variable prim = mm.var(int.class);
+        prim.set(boxed);
+        mm.return_(prim);
+        assertEquals(5, cm.finish().getMethod("run").invoke(null));
+    }
 }

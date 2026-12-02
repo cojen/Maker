@@ -163,6 +163,16 @@ abstract class BaseType implements Type, Typed {
             } else {
                 break isDescriptor;
             }
+
+            if (desc.startsWith("Ljava/lang/")) {
+                String name = desc.substring(1, desc.length() - 1).replace('/', '.');
+                try {
+                    return new JavaLang(Class.forName(name, false, loader));
+                } catch (ClassNotFoundException e) {
+                    // Ignore.
+                }
+            }
+
             return new Loadable(loader, null, desc);
         }
 
