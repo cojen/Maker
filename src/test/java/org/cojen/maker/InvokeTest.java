@@ -1644,4 +1644,12 @@ public class InvokeTest {
     public static int nparam(Object x) {
         return 4;
     }
+
+    @Test
+    public void superDefaultMethod() throws Exception {
+        ClassMaker cm = ClassMaker.begin().public_().extend(AbstractList.class);
+        // AbstractList doesn't declare stream, but inherits it from Collection.
+        MethodMaker mm = cm.addMethod(Object.class, "viaSuper").public_();
+        mm.return_(mm.super_().invoke("stream"));
+    }
 }

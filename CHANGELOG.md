@@ -8,6 +8,7 @@ v2.9.2
 * Fixed how asRecord detects duplicate methods.
 * Fixed the isValueClass method for new classes which are interfaces.
 * Fixed the unbox method against boxed classes which are specified by descriptor.
+* Fixed calls using super_ when the superclass inherits methods from an interface.
 * External types now preserve interface, field, method, and constructor orderings.
 * Don't force initialization of loaded classes.
 

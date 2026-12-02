@@ -1770,6 +1770,9 @@ abstract class BaseType implements Type, Typed {
             }
         }
 
+        /**
+         * @param type if inherit is 1, then type must be the super type
+         */
         private static Set<Method> doFindMethods(BaseType type, String methodName,
                                                  BaseType[] params, int inherit, int staticAllowed,
                                                  BaseType specificReturnType,
@@ -1789,9 +1792,7 @@ abstract class BaseType implements Type, Typed {
                     addMethods(methods, superType, methodName, params, staticAllowed);
                     superType = superType.superType();
                 }
-            }
 
-            if (inherit == 0) {
                 for (BaseType iface : type.interfaces()) {
                     addMethods(methods, iface, methodName, params, staticAllowed);
                 }
