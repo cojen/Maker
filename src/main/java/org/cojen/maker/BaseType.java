@@ -2118,7 +2118,7 @@ abstract class BaseType implements Type, Typed {
 
         @Override
         public boolean isValueClass() {
-            return (makerType().mModifiers & Modifiers.ACC_IDENTITY) == 0;
+            return Modifiers.isValueClass(makerType().mModifiers);
         }
 
         @Override

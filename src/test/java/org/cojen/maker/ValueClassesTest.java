@@ -134,5 +134,12 @@ public class ValueClassesTest {
         assertFalse(BaseType.Null.THE.isValueClass());
         assertFalse(Type.from(Instant[].class).isValueClass());
         assertFalse(Type.from(ValueClassesTest.class).isValueClass());
+
+        ClassMaker cm = ClassMaker.begin();
+        assertFalse(cm.type().isValueClass());
+        assertFalse(Type.from(cm).isValueClass());
+        cm.interface_();
+        assertFalse(cm.type().isValueClass());
+        assertFalse(Type.from(cm).isValueClass());
     }
 }
