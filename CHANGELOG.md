@@ -11,6 +11,8 @@ v2.9.2
 * Fixed calls using super_ when the superclass inherits methods from an interface.
 * External types now preserve interface, field, method, and constructor orderings.
 * Don't force initialization of loaded classes.
+* When an interface is implemented, a previous failed method lookup doesn't interfere with the
+  inherited method from being found.
 
 v2.9.1 (2026-11-08)
 ------

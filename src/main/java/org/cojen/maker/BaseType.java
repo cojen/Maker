@@ -1396,7 +1396,7 @@ abstract class BaseType implements Type, Typed {
 
         protected volatile Map<MethodKey, Method> mMethods;
 
-        private volatile ConcurrentHashMap<String, Map<FindKey, Set<Method>>> mFindMethods;
+        protected volatile ConcurrentHashMap<String, Map<FindKey, Set<Method>>> mFindMethods;
 
         /**
          * @param name can be null if desc isn't null
@@ -2173,6 +2173,7 @@ abstract class BaseType implements Type, Typed {
         void resetInherited() {
             mSuperType = null;
             mInterfaces = null;
+            mFindMethods = null;
         }
 
         @Override

@@ -1032,6 +1032,26 @@ public class InvokeTest {
     }
 
     @Test
+    public void uncacheMethodAfterImplement() throws Exception {
+        // Test that when an interface is implemented, a previous failed lookup doesn't
+        // interfere with the inherited default method from being found.
+
+        ClassMaker cm = ClassMaker.begin().public_().abstract_();
+        MethodMaker mm = cm.addMethod(null, "run").public_();
+
+        try {
+            mm.this_().invoke("reversed");
+            fail();
+        } catch (IllegalStateException e) {
+            assertTrue(e.getMessage().startsWith("No matching"));
+        }
+
+        cm.implement(Comparator.class);
+
+        mm.this_().invoke("reversed");
+    }
+
+    @Test
     public void dynamicConstant() throws Exception {
         // Test passing a dynamic constant as a bootstrap arg.
 
