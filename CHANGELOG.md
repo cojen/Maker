@@ -1,7 +1,7 @@
 Changelog
 =========
 
-v2.9.2
+v2.9.2 (2026-12-10)
 ------
 * Fixed addLambdaFunction such that it doesn't reject interfaces which redefine Object methods
   as abstract.
